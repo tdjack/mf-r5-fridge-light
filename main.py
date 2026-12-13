@@ -33,9 +33,17 @@ SCENE = NightScene(
 )
 
 
-def main() -> None:
-    line = SCENE.render()
+def gate(line: str) -> str:
+    """Coordinator revision gate: single line, witness + framed cat present,
+    inside the 160-char limit, ends on the alibi punch."""
     assert 1 <= len(line) <= 160, len(line)
+    assert "\n" not in line and "cat" in line and "3 a.m." in line
+    assert line.endswith("compressor.")
+    return line
+
+
+def main() -> None:
+    line = gate(SCENE.render())
     out = Path("/output")
     try:
         out.mkdir(parents=True, exist_ok=True)
